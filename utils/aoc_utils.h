@@ -50,5 +50,20 @@ namespace aoc {
 			}
 			return res;
 		}
+
+		// Replaces every non-overlapping occurrence of `old` in `src` with `nw`, scanning left to right.
+		std::string replace(std::string src, std::string old, std::string nw) {
+			if (old.empty())
+				return src;
+			std::string res;
+			size_t pos = 0, f;
+			while ((f = src.find(old, pos)) != std::string::npos) {
+				res.append(src, pos, f - pos);
+				res += nw;
+				pos = f + old.size();
+			}
+			res.append(src, pos, std::string::npos);
+			return res;
+		}
 	}; // namespace str
 }; // namespace aoc
